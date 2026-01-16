@@ -1,0 +1,49 @@
+application configuration
+- setiap kita membuat aplikasi, pasti kita tidak akan meng-hardcode konfigurasi aplikasi di kode program kita. Misal konfigurasi koneksi ke database, atau yang sejenisnya
+- hal ini dikarenakan, tiap tempat untuk menjalankan aplikasi yang kita buat mungkin akan berbeda konfigurasinya, misal di komputer kita, di server atau di komputer orang lain
+- artinya, aplikasi yang kita buat, perlu memiliki kemampuan untuk mengambil data konfigurasi dari luar aplikasi, agar isi konfigurasi bisa diubah-ubah secara dinamis (karena di golang, pada saat aplikasi di compile, tidak bisa ubah lagi. jika konfigurasi di letakkan di dalamnya)
+
+golang viper
+- viper adalah salah satu library untuk golang yang populer untuk menjalankan manajemen konfigurasi
+- viper mendukung banyak jenis file konfigurasi, seperti JSON, YAML, env file, properties dan lain lain
+- referensi :  https://github.com/spf13/viper
+- menambahkan library viper : go get github.com/spf13/viper
+- dan library testify : go get github.com/stretchr/testify
+- melengkapi keperluan library yang kurang : go mod tidy
+
+membuat viper 
+- untuk membuat viper, kita bisa menggunakan function viper.New()
+- setelah itu, kita bisa menentukan dari mana kita akan mengambil konfigurasi
+
+json
+- viper bisa digunakan untuk membaca konfigurasi file dari JSON
+- sekarang kita akan mencoba membuat file JSON, lalu membaca isi konfigurasinya menggunakan viper
+
+mengambil value dari config JSON
+- untuk mengambil value yang sudah dibaca dari file yang kita tentukan, kita bisa menggunakan method GetXxx, sesuai dengan tipe datanya. misal GetString, GetInt, GetBool dan lain lain
+- jika kita ingin mengakses nested object pada JSON, kita bisa menggunakan '.' (titik), misal :
+app.name atau database.host
+
+yaml
+- selain JSON, viper juga bisa digunakan untuk membaca file dengan format YAML
+- cara penggunaannya sama seperti ketika menggunakan JSON
+
+env file
+- viper juga bisa digunakan untuk membaca file dengan format env
+- di beberapa framework, kadang banyak yang menggunakan format ini
+
+environment variable
+- kadang saat menjalankan aplikasi, kita menyimpan konfigurasi menggunakan environment variable yang terdapat di sistem operasi yang kita gunakan
+- secara default, viper tidak akan membaca data dari environment variable
+- namun jika kita mau, kita bisa menggunakan method AutomaticEnv() untuk membaca dari environment variable sistem operasi kita
+- menambahkan environment variable di windows menggunakan perintah : set FROM_ENV=Hello
+
+file config lainnya
+- sebenarnya viper bisa digunakan untuk membaca dari jenis file konfigurasi yang lain, misal :
+- HCL (Hasicorp Configuration Languange) : umum digunakan pada product hasicorp
+- Properties (Java Properties File)
+
+remote config
+- viper juga bisa digunakan untuk membaca konfigurasi dari remote / server yang terdapat di aplikasi :
+- consul : https://github.com/spf13/viper#consul
+- etcd (dan lain lain) : https://github.com/spf13/viper#etcd
